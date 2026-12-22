@@ -1,0 +1,33 @@
+/* DRIFT HARBOR GP page shell: one centred 16:9 canvas, harbor-sky backdrop. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: linear-gradient(180deg, #7fd4ff 0%, #b8ecff 55%, #ffe9b8 100%);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  overflow: hidden;
+}
+#stage {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#game {
+  width: min(100vw, 177.78vh);
+  height: min(56.25vw, 100vh);
+  display: block;
+  background: #57c8f2;
+  box-shadow: 0 18px 60px rgba(8, 60, 110, 0.45);
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fallback {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
