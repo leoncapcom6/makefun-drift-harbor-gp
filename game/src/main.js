@@ -455,7 +455,7 @@ function stageShot(name) {
     game.crates = [-97, -88, -79, -70].map((y, i) => ({
       x: 43, y, active: true, respawn: 0, phase: i * 1.4,
     })).concat(game.crates.slice(4));
-    game.raceTime = 161.37;
+    game.raceTime = 52.37;
     game.banner = '';
     game.bannerTime = 0;
     for (let i = 0; i < 17; i++) {
@@ -499,7 +499,7 @@ function stageShot(name) {
     game.crates = [-94, -85, -76].map((y, i) => ({
       x: 56, y, active: true, respawn: 0, phase: i * 1.7,
     })).concat(game.crates.slice(4));
-    game.raceTime = 104.82;
+    game.raceTime = 34.82;
     banner('Torpedo hit! Bruno spins! 🚀', '#7bf1a8');
     game.bannerTime = 3;
     for (let i = 0; i < 18; i++) spawnBoostFlame(game.player, game.particles);
@@ -519,12 +519,12 @@ function stageShot(name) {
       k.position = i + 1; k.lap = 3;
       k.progress = 2400 - i * 34; k.totalDist = k.progress;
       k.finished = i === 0;
-      k.finishTime = 178.42 + i * 2.37;
+      k.finishTime = 61.42 + i * 1.37;
     });
     game.player.driftBoosts = 17;
     game.player.shortcutUses = 3;
-    game.bestLap = 57.91;
-    game.raceTime = 178.42;
+    game.bestLap = 19.91;
+    game.raceTime = 61.42;
     for (let i = 0; i < 130; i++) {
       spawnConfetti(game.particles, 58 + (rng() - 0.5) * 90, -70 + rng() * 60, 1);
     }

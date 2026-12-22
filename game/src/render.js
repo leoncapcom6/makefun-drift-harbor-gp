@@ -175,6 +175,23 @@ function drawIslandAndTrack(ctx, cam, track, time) {
     ctx.lineTo(x + dy / m * hw, y - dx / m * hw);
     ctx.stroke();
   }
+  // Chevron arrows + label so the dock reads as a shortcut at a glance.
+  const dx = b.x - a.x, dy = b.y - a.y, m = Math.hypot(dx, dy) || 1;
+  const ux = dx / m, uy = dy / m;
+  ctx.fillStyle = 'rgba(255,210,63,0.92)';
+  for (const t of [0.3, 0.5, 0.7]) {
+    const x = a.x + dx * t, y = a.y + dy * t;
+    const s = cam.scale * 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x + ux * 2.2 * s, y + uy * 2.2 * s);
+    ctx.lineTo(x - uy * 1.7 * s - ux * 1.2 * s, y + ux * 1.7 * s - uy * 1.2 * s);
+    ctx.lineTo(x + uy * 1.7 * s - ux * 1.2 * s, y - ux * 1.7 * s - uy * 1.2 * s);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = '#5b3a17';
+  ctx.font = `900 ${Math.max(13, cam.scale * 4.4)}px "Trebuchet MS", sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('SHORTCUT', (a.x + b.x) / 2, (a.y + b.y) / 2 + sc.width * cam.scale * 0.66);
   ctx.restore();
 
   strokeRibbon(ctx, cam, track, track.width + 4.5, '#ffffff');

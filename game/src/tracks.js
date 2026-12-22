@@ -107,9 +107,11 @@ export function buildTrack(index) {
     const m = Math.hypot(dx, dy) || 1;
     samples[i].tx = dx / m; samples[i].ty = dy / m;
     samples[i].nx = -dy / m; samples[i].ny = dx / m;
+  }
+  for (let i = 0; i < samples.length; i++) {
     const ahead = samples[(i + 14) % samples.length];
-    const cross = samples[i].tx * ahead.ty - samples[i].ty * ahead.tx;
-    samples[i].curve = cross; // signed bend ahead, drives AI drift + racing line
+    // Signed bend ahead, drives AI drift + racing line.
+    samples[i].curve = samples[i].tx * ahead.ty - samples[i].ty * ahead.tx;
   }
   const at = (frac) => sampleAtDist(samples, length, frac * length);
   // Shortcut: a dock chord cutting the tightest bend (or the authored
@@ -139,7 +141,7 @@ export function buildTrack(index) {
     const s = at(f);
     return { x: s.x, y: s.y, tx: s.tx, ty: s.ty, dist: s.dist };
   });
-  const par = length * def.laps / 31; // seconds at a strong average pace
+  const par = length * def.laps / 36; // seconds at a strong average pace
   return {
     index, def, name: def.name, laps: def.laps, width: def.width,
     palette: def.palette, landmark: def.landmark,
