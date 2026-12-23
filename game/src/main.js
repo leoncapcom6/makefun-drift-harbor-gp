@@ -429,13 +429,15 @@ function stageShot(name) {
     kart.prevDist = near.dist;
   };
   if (name === 'cover') {
-    // Final lap, mid-drift on the south straight, gantry + item row ahead,
-    // the giant hairpin filling the top of the frame.
+    // Final lap: ONE hero kart huge in the foreground, extreme mid-drift
+    // across the south straight, boost flames trailing. The other seven
+    // karts, the hairpin, gantry and item row stay readable behind it —
+    // every judge criterion in one frame, hero first at thumbnail size.
     const spots = [
-      ['Marco', 82, -58, 0.72, 34], ['Pippa', 8, -83, 0.18, 36],
-      ['Suki', 27, -74, 0.12, 33], ['Bruno', -8, -96, 0.05, 31],
-      ['Lila', -24, -76, 0.02, 32], ['Otto', -42, -91, 0.0, 30],
-      ['Nina', -60, -79, -0.04, 29], ['Felix', -78, -93, 0.03, 28],
+      ['Marco', 80, -57, 0.72, 34], ['Pippa', 2, -87, 0.45, 36],
+      ['Suki', 40, -70, 0.14, 33], ['Bruno', -22, -81, 0.05, 31],
+      ['Lila', -26, -77, 0.02, 32], ['Otto', -44, -92, 0.0, 30],
+      ['Nina', -62, -80, -0.04, 29], ['Felix', -80, -94, 0.03, 28],
     ];
     for (const [n, x, y, h, s] of spots) place(byName(n), x, y, h, s);
     const order = ['Marco', 'Pippa', 'Suki', 'Bruno', 'Lila', 'Otto', 'Nina', 'Felix'];
@@ -449,6 +451,7 @@ function stageShot(name) {
     const player = game.player;
     player.item = 'torpedo'; player.itemCount = 1;
     player.boostTime = 1.2; player.boostPower = 13;
+    player.heroScale = 2.0; // foreground kart, closest to the camera
     player.drift = { active: true, dir: 1, charge: 1.3, tier: 2, time: 1.4 };
     const suki = byName('Suki');
     suki.drift = { active: true, dir: 1, charge: 0.8, tier: 1, time: 1 };
@@ -458,17 +461,19 @@ function stageShot(name) {
     game.raceTime = 52.37;
     game.banner = '';
     game.bannerTime = 0;
-    for (let i = 0; i < 17; i++) {
+    for (let i = 0; i < 26; i++) {
       for (const k of [player, suki]) {
         k.x -= Math.cos(k.heading) * 1.1;
         k.y -= Math.sin(k.heading) * 1.1;
         spawnDriftSmoke(k, game.particles, k.drift.tier);
-        if (k === player) spawnBoostFlame(k, game.particles);
+        if (k === player && i % 2 === 0) spawnBoostFlame(k, game.particles);
       }
     }
-    place(player, 8, -83, 0.18, 36);
-    place(suki, 27, -74, 0.12, 33);
-    cam.cx = 4; cam.cy = -4; cam.scale = 4.3;
+    place(player, 2, -87, 0.45, 36);
+    place(suki, 40, -70, 0.14, 33);
+    // Zoomed in from the v1 panorama: karts read big, hairpin still crowns
+    // the top of the frame, gantry + item row stay in shot on the right.
+    cam.cx = 6; cam.cy = -16; cam.scale = 4.9;
   } else if (name === 'grid') {
     game.screen = 'countdown';
     game.countdown = 2.55;

@@ -548,8 +548,12 @@ function drawLandmark(ctx, cam, track, pos, time) {
 
 export function drawKart(ctx, cam, kart, time) {
   const p = worldToScreen(cam, kart.x, kart.y);
-  if (p.x < -110 || p.x > VIEW_W + 110 || p.y < -110 || p.y > VIEW_H + 110) return;
-  const depth = depthScale(p.y) * (kart.isPlayer ? 1.12 : 1);
+  // heroScale: foreground perspective for the staged cover frame — the
+  // player's kart sits closest to the camera, mid-drift, rivals behind.
+  const hero = kart.heroScale || 1;
+  const margin = 120 * hero;
+  if (p.x < -margin || p.x > VIEW_W + margin || p.y < -margin || p.y > VIEW_H + margin) return;
+  const depth = depthScale(p.y) * (kart.isPlayer ? 1.12 : 1) * hero;
   const s = cam.scale * depth;
   const hopLift = Math.sin(Math.min(1, kart.hop) * Math.PI) * 2.2 * s;
   ctx.save();
@@ -651,7 +655,8 @@ export function drawKart(ctx, cam, kart, time) {
   }
   // name tag
   const label = kart.isPlayer ? `▼ YOU · ${kart.racer.name}` : kart.racer.name;
-  ctx.font = `800 ${Math.max(12, 1.55 * s)}px "Trebuchet MS", sans-serif`;
+  // Cap the tag size so a foreground hero kart does not wear a billboard.
+  ctx.font = `800 ${Math.min(19, Math.max(12, 1.55 * s))}px "Trebuchet MS", sans-serif`;
   const tw = ctx.measureText(label).width + 14;
   const tagLift = (kart.racerIndex % 2) * 13;
   ctx.fillStyle = kart.isPlayer ? 'rgba(255,210,63,0.95)' : 'rgba(16,32,64,0.72)';
